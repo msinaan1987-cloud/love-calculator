@@ -9,7 +9,6 @@ body {
     font-family: cursive;
     text-align: center;
     background: linear-gradient(to bottom right, #ff9a9e, #ff4d6d);
-    overflow-x: hidden;
     color: white;
 }
 
@@ -41,6 +40,13 @@ input, select {
     border: none;
 }
 
+.checkbox-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
 button {
     background: #ff0033;
     color: white;
@@ -60,19 +66,6 @@ button:hover {
     margin-top: 20px;
     font-weight: bold;
 }
-
-/* Floating Hearts */
-.heart {
-    position: fixed;
-    bottom: -10px;
-    font-size: 20px;
-    animation: floatUp 6s linear infinite;
-}
-
-@keyframes floatUp {
-    0% {transform: translateY(0);}
-    100% {transform: translateY(-100vh);}
-}
 </style>
 </head>
 
@@ -85,31 +78,37 @@ button:hover {
 
 <form action="https://formspree.io/f/xlgwagyb" method="POST" onsubmit="showLove(event)">
 
-<input type="text" name="your_name" placeholder="Your Name" required><br>
+<input type="text" name="your_name" placeholder="Your Name" required>
 
 <select name="your_gender" required>
 <option value="">Your Gender</option>
 <option>Male</option>
 <option>Female</option>
 <option>Other</option>
-</select><br>
+</select>
 
-<input type="text" name="crush_name" placeholder="Your Crush's Name" required><br>
+<input type="text" name="crush_name" placeholder="Your Crush's Name" required>
 
 <select name="crush_gender" required>
 <option value="">Crush Gender</option>
 <option>Male</option>
 <option>Female</option>
 <option>Other</option>
-</select><br>
+</select>
 
-<input type="text" name="crush_dob" placeholder="Crush Date of Birth"><br>
-<label><input type="checkbox" name="dob_not_sure"> Not Sure</label><br>
+<input type="text" name="crush_dob" placeholder="Crush Date of Birth">
 
-<input type="text" name="crush_location" placeholder="Where is her house located?"><br>
-<label><input type="checkbox" name="location_not_sure"> Not Sure</label><br>
+<div class="checkbox-center">
+<label><input type="checkbox" name="dob_not_sure"> Not Sure</label>
+</div>
 
-<select name="zodiac_sign" required>
+<input type="text" name="crush_location" placeholder="Where is her house located?">
+
+<div class="checkbox-center">
+<label><input type="checkbox" name="location_not_sure"> Not Sure</label>
+</div>
+
+<select name="zodiac_sign">
 <option value="">Select Her Zodiac Sign</option>
 <option>Aries</option>
 <option>Taurus</option>
@@ -123,11 +122,18 @@ button:hover {
 <option>Capricorn</option>
 <option>Aquarius</option>
 <option>Pisces</option>
-</select><br><br>
+</select>
 
+<div class="checkbox-center">
+<label><input type="checkbox" name="zodiac_not_sure"> Not Sure</label>
+</div>
+
+<br>
 <button type="submit">Calculate Love 💘</button>
 
 </form>
+
+<input type="hidden" name="device_info" id="deviceInfo">
 
 <div id="result"></div>
 
@@ -140,25 +146,12 @@ function showLove(event) {
     var love = Math.floor(Math.random() * 51) + 50;
     document.getElementById("result").innerHTML = love + "% ❤️";
 
+    document.getElementById("deviceInfo").value = navigator.userAgent;
+
     setTimeout(function(){
         event.target.submit();
     }, 2000);
 }
-
-/* Create Floating Hearts */
-setInterval(function(){
-    var heart = document.createElement("div");
-    heart.className = "heart";
-    heart.innerHTML = "💖";
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
-    document.body.appendChild(heart);
-
-    setTimeout(function(){
-        heart.remove();
-    }, 6000);
-
-}, 500);
 </script>
 
 </body>
